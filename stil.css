@@ -1,0 +1,438 @@
+/* Osnovne postavke i boje */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --zvijezde: #837baa;
+  --prozirna: transparent;
+  --noc: #0d0d20;
+  --ploha: #17172f;
+  --linija: #35334e;
+  --tekst: #fbf9ff;
+  --blago: #c1bfd6;
+  --ljubicasta: #bca1ff;
+  --svijetla: #dccaff;
+  --breskva: #ffb596;
+}
+
+/* Raspored stranice, tipografija i linkovi */
+body {
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  background: var(--noc);
+  color: var(--tekst);
+  font: 1.05rem/1.65 "Segoe UI", Arial, sans-serif;
+}
+.okvir {
+  width: 86%;
+  max-width: 1160px;
+  margin: auto;
+}
+main, section, form, fieldset {
+  min-width: 0;
+}
+h1, h2, p {
+  margin: 0 0 1rem;
+}
+h1, h2 {
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: 4rem;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 2rem;
+}
+p, small {
+  color: var(--blago);
+}
+span, a, summary {
+  color: var(--ljubicasta);
+}
+a, summary, button {
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+}
+a:hover, a:focus, summary:hover, summary:focus {
+  color: var(--breskva);
+}
+a:focus, button:focus, summary:focus, input:focus, textarea:focus, select:focus {
+  outline: 3px solid var(--breskva);
+  outline-offset: 3px;
+}
+
+/* Zaglavlje, navigacija i podnožje */
+header {
+  border-bottom: 1px solid var(--linija);
+}
+.traka, nav, .traka a, .dugmad, .dugme {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.traka {
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+.traka a, .dugme {
+  min-height: 44px;
+  font-weight: 600;
+}
+.logo {
+  font-size: 1.38rem;
+  letter-spacing: -0.04em;
+  color: var(--tekst);
+}
+.logo span {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+nav {
+  gap: 2.25rem;
+}
+nav a {
+  color: var(--blago);
+  font-size: 1rem;
+}
+nav a[aria-current] {
+  color: var(--ljubicasta);
+  border-bottom: 2px solid var(--ljubicasta);
+}
+footer {
+  border-top: 1px solid var(--linija);
+  font-size: 0.95rem;
+}
+small {
+  margin-right: auto;
+}
+
+/* Uvod na početnoj stranici */
+.uvod {
+  image-rendering: pixelated;
+}
+.uvod {
+  background: url("slike/sumrak.png") center / 100% 100% no-repeat;
+  display: flex;
+  min-height: clamp(32rem, 40vw, 43rem);
+  padding: 4rem 0;
+}
+.oznaka {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--ljubicasta);
+}
+.oznaka::before {
+  content: "✦ ";
+  color: var(--breskva);
+}
+.uvod h1 {
+  font-size: clamp(2.6rem, 5.3vw, 4.8rem);
+  max-width: 66%;
+}
+.opis {
+  font-size: 1.24rem;
+  max-width: min(29rem, 48%);
+}
+
+/* Dugmad */
+.dugmad {
+  margin-top: 2rem;
+}
+.dugme {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0.55rem;
+  padding: 0.68rem 1.45rem;
+  color: var(--tekst);
+  background: var(--noc);
+  border: 1px solid var(--ljubicasta);
+}
+.dugme.glavno {
+  background: var(--ljubicasta);
+  color: var(--noc);
+}
+.dugme:hover, .dugme:focus {
+  background: var(--svijetla);
+  color: var(--noc);
+}
+
+/* Raspored u dvije kolone i tabela postignuća */
+.dvije {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8%;
+  padding: 3rem 0 5rem;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+caption {
+  text-align: left;
+  color: var(--blago);
+  padding-bottom: 0.75rem;
+}
+th, td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--linija);
+}
+thead, tbody tr:nth-child(even) {
+  background: var(--ploha);
+}
+thead, td {
+  color: var(--ljubicasta);
+}
+
+/* Unutrašnje stranice i galerija radova */
+.unutra {
+  padding: 4rem 0;
+}
+.galerija {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+}
+.kartica {
+  background: var(--ploha);
+  border-radius: 1rem;
+  overflow: hidden;
+  padding-bottom: 1.3rem;
+}
+img {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.3rem;
+}
+.kartica h2, .kartica p, .kartica a {
+  margin-inline: 1.3rem;
+}
+.kartica h2, .zapis h2 {
+  font-size: 1.55rem;
+}
+
+/* Obrazac za kontakt, karta i česta pitanja */
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+legend {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem;
+  margin: 0.3rem 0 1rem;
+  border: 1px solid var(--linija);
+  border-radius: 0.5rem;
+  background: var(--ploha);
+  color: var(--tekst);
+  font: inherit;
+}
+input:hover, textarea:hover, select:hover {
+  border-color: var(--ljubicasta);
+}
+textarea {
+  resize: vertical;
+}
+#napomena:target {
+  color: var(--breskva);
+}
+iframe {
+  width: 100%;
+  height: 18rem;
+  border: none;
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+}
+details {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--linija);
+}
+
+/* Objave na blogu */
+.zapis {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 5%;
+  align-items: center;
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--linija);
+}
+.zapis img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1rem;
+  margin: 0;
+}
+.datum {
+  font-size: 0.95rem;
+}
+
+/* Zvjezdana pozadina i raspored Sunčevog sistema */
+.nebo {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  background-color: var(--ploha);
+  background-image: radial-gradient(var(--zvijezde) 1px, var(--prozirna) 1px),
+                    radial-gradient(var(--linija) 1px, var(--prozirna) 1px);
+  background-size: 73px 97px, 41px 53px;
+  border-radius: 1rem;
+  padding: 3rem 0.5rem;
+  margin-top: 2rem;
+}
+.nebo a {
+  display: grid;
+  grid-template-rows: 7rem auto;
+  place-items: center;
+  color: var(--tekst);
+  font-size: 0.95rem;
+}
+
+/* Slike Sunca i planeta */
+.tijelo {
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
+  transition: transform 0.25s;
+}
+.nebo a:hover .tijelo, .nebo a:focus .tijelo {
+  transform: scale(1.15);
+}
+.sunce { width: 86%; background-image: url("slike/sun.png"); }
+.merkur { width: 25%; background-image: url("slike/mercury.png"); }
+.venera { width: 38%; background-image: url("slike/venus.png"); }
+.zemlja { width: 42%; background-image: url("slike/earth.png"); }
+.mars { width: 32%; background-image: url("slike/mars.png"); }
+.jupiter { width: 75%; background-image: url("slike/jupiter.png"); }
+.saturn { width: 94%; background-image: url("slike/saturn.png"); }
+.uran { width: 48%; background-image: url("slike/uranus.png"); }
+.neptun { width: 46%; background-image: url("slike/neptune.png"); }
+
+/* Podaci o Suncu i planetama */
+.podaci {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  border-left: 3px solid var(--ljubicasta);
+  background: var(--ploha);
+}
+.podaci section, .podaci section:target ~ .poziv {
+  display: none;
+}
+.podaci section:target {
+  display: block;
+  scroll-margin-top: 2rem;
+}
+.poziv {
+  margin: 0;
+}
+
+/* Prilagodba manjim ekranima */
+@media (max-width: 48rem) {
+  .nebo {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 1rem 0;
+    gap: 1rem 0;
+  }
+  .nebo a {
+    grid-template-rows: 5rem auto;
+  }
+  .tijelo {
+    max-width: 5rem;
+  }
+  .zapis, .dvije {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  header .traka {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 0;
+  }
+  nav {
+    width: 100%;
+    gap: 0;
+    justify-content: space-between;
+  }
+  nav a {
+    font-size: 0.85rem;
+  }
+  .uvod {
+    padding: 3rem 0 16rem;
+    background-position: right bottom;
+    background-size: 40rem 16rem;
+    background-image: linear-gradient(var(--noc), var(--prozirna) 30%), url("slike/sumrak.png");
+  }
+  h1 {
+    font-size: 2.8rem;
+    max-width: 100%;
+  }
+  .uvod h1 {
+    font-size: clamp(1.6rem, 8.6vw, 3.6rem);
+    max-width: 100%;
+  }
+  .opis {
+    max-width: 100%;
+    font-size: 1.1rem;
+  }
+  .dugme {
+    padding-inline: 0.85rem;
+  }
+  small {
+    width: 100%;
+  }
+}
+
+
+/* Izdvojeni radovi i poravnanje linkova u karticama */
+.izdvojeno {
+  padding-bottom: 3rem;
+}
+.izdvojeno img {
+  border-radius: 1rem;
+}
+.kartica:target {
+  outline: 2px solid var(--breskva);
+}
+.kartica {
+  display: flex;
+  flex-direction: column;
+}
+.kartica a {
+  margin-top: auto;
+}
+
+/* Grupe linkova i preuzimanje fajla */
+.veze {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.preuzmi {
+  display: inline-block;
+  padding-block: 1rem;
+}
+
+/* Slike i oznake radova */
+.kartica img, .izdvojeno img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.kartica .oznaka {
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+}

@@ -1,0 +1,5 @@
+Istraživanje Sunčevog sistema odabirom Sunca ili jedne od osam planeta bez JavaScripta.
+Preuzimanje sažetka mojih postignuća i projekata s početne stranice.
+Procijenjeno vrijeme čitanja uz svaku objavu na blogu.
+Česta pitanja s odgovorima koji se otvaraju i zatvaraju na stranici za kontakt.
+Povratak na vrh stranice iz podnožja.

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt | Kenan Muhamedbegović</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body id="vrh">
+  <header>
+    <div class="okvir traka">
+      <a class="logo" href="index.html"><span>&lt;/&gt;</span> KM</a>
+      <nav aria-label="Glavna navigacija">
+        <a href="index.html">Početna</a>
+        <a href="radovi.html">Radovi</a>
+        <a href="blog.html">Blog</a>
+        <a href="svemir.html">Svemir</a>
+        <a href="kontakt.html" aria-current="page">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="okvir unutra">
+      <p class="oznaka">Ideje i saradnja</p>
+      <h1>Kontakt<span>.</span></h1>
+      <div class="dvije">
+        <form action="#napomena">
+          <fieldset>
+            <legend>Napiši poruku</legend>
+            <label for="ime">Ime *</label>
+            <input id="ime" type="text" required>
+            <label for="posta">E-pošta *</label>
+            <input id="posta" type="email" required>
+            <label for="tema">Tema</label>
+            <select id="tema">
+              <option>Saradnja</option>
+              <option>Pitanje</option>
+              <option>Ostalo</option>
+            </select>
+            <label for="naslov">Naslov</label>
+            <input id="naslov" type="text">
+            <label for="poruka">Poruka *</label>
+            <textarea id="poruka" rows="5" required></textarea>
+            <p id="napomena">Polja sa * su obavezna. Probna forma provjerava unos i ne šalje poruke.</p>
+            <button class="dugme glavno" type="submit">Provjeri unos</button>
+          </fieldset>
+        </form>
+        <section>
+          <h2>Sarajevo</h2>
+          <iframe title="Karta centra Sarajeva" src="https://www.openstreetmap.org/export/embed.html?bbox=18.385%2C43.85%2C18.445%2C43.87&amp;layer=mapnik"></iframe>
+          <h2>Česta pitanja</h2>
+          <details>
+            <summary>Koji me projekti zanimaju?</summary>
+            <p>Zanimaju me stranice za učenje fizike, programiranja i digitalne logike.</p>
+          </details>
+          <details>
+            <summary>Šta sam radio izvan nastave?</summary>
+            <p>U Kalesiji sam godinama trenirao košarku u Košarkaškom klubu „Bosna“ i karate u Karate klubu „Bosna“. Bavio sam se i folklorom u GKUD-u „Halisije“.</p>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="okvir traka">
+      <small>© 2026. Kenan Muhamedbegović</small>
+      <a href="radovi.html">Radovi</a>
+      <a href="kontakt.html">Kontakt</a>
+      <a href="#vrh">Na vrh ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
